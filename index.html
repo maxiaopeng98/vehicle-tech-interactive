@@ -1,0 +1,413 @@
+        </footer>
+    </div>
+
+    <script>
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置默认激活BEV卡片
+            const bevCard = document.querySelector('.tech-card[data-type="bev"]');
+            if (bevCard) {
+                bevCard.classList.add('active');
+            }
+            
+            // 为所有技术卡片添加点击事件
+            const techCards = document.querySelectorAll('.tech-card');
+            techCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // 移除所有卡片的active类
+                    techCards.forEach(c => c.classList.remove('active'));
+                    
+                    // 添加当前卡片的active类
+                    this.classList.add('active');
+                    
+                    // 显示对应的详细面板
+                    const techType = this.getAttribute('data-type');
+                    showTechDetail(techType);
+                });
+            });
+            
+            // 初始化显示BEV详情
+            showTechDetail('bev');
+        });
+
+        // 显示技术详情
+        function showTechDetail(techType) {
+            // 隐藏所有详情面板
+            const detailPanels = document.querySelectorAll('.detail-panel');
+            detailPanels.forEach(panel => panel.classList.remove('active'));
+            
+            // 显示对应的详情面板
+            const targetPanel = document.getElementById(`detail-${techType}`);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+                
+                // 更新面板标题和内容
+                updateDetailContent(techType);
+            }
+        }
+
+        // 更新详情内容
+        function updateDetailContent(techType) {
+            const techData = {
+                'ice': {
+                    title: '传统燃油车 (ICE) 技术详解',
+                    icon: '⛽',
+                    color: 'linear-gradient(135deg, #f97316, #ea580c)',
+                    architecture: [
+                        { icon: '⛽', title: '燃油加注', desc: '汽油/柴油燃料' },
+                        { icon: '🔥', title: '燃油喷射', desc: '高压直喷系统' },
+                        { icon: '⚙️', title: '内燃机', desc: '活塞/涡轮增压' },
+                        { icon: '🔄', title: '变速箱', desc: 'AT/DCT/CVT/MT' },
+                        { icon: '🚗', title: '驱动轮', desc: '机械传动系统' }
+                    ],
+                    manufacturing: [
+                        {
+                            title: '🏭 发动机制造工艺',
+                            processes: [
+                                '缸体缸盖铸造：高压铸造、精密加工',
+                                '曲轴连杆制造：锻造、热处理、动平衡',
+                                '配气机构：凸轮轴加工、气门组件',
+                                '燃油系统：高压油泵、喷油器制造',
+                                '总成装配：自动化装配线、冷试热试'
+                            ]
+                        },
+                        {
+                            title: '🔩 变速箱制造',
+                            processes: [
+                                '齿轮加工：滚齿、剃齿、热处理',
+                                '壳体制造：压铸、机加工、清洗',
+                                '阀体总成：精密阀体、电磁阀装配',
+                                '离合器模块：摩擦片、钢片制造',
+                                '总成测试：台架测试、NVH优化'
+                            ]
+                        }
+                    ],
+                    market: [
+                        { value: '60%', label: '全球市场占比' },
+                        { value: '100+', label: '年技术发展' },
+                        { value: '95%', label: '维修网络覆盖' },
+                        { value: '国六', label: '排放标准' },
+                        { value: '30%↓', label: '油耗降低' }
+                    ]
+                },
+                'bev': {
+                    title: '纯电动汽车 (BEV) 技术详解',
+                    icon: '🔋',
+                    color: 'linear-gradient(135deg, #10b981, #059669)',
+                    architecture: [
+                        { icon: '🔌', title: '电网充电', desc: '交流/直流充电桩' },
+                        { icon: '⚡', title: '车载充电机', desc: 'OBC 交流转直流' },
+                        { icon: '🔋', title: '动力电池包', desc: '400V/800V 高压平台' },
+                        { icon: '⚙️', title: '电机控制器', desc: '逆变器 DC→AC' },
+                        { icon: '🚗', title: '驱动电机', desc: '永磁同步/异步电机' }
+                    ],
+                    manufacturing: [
+                        {
+                            title: '🏭 电池制造工艺',
+                            processes: [
+                                '电芯制造：正负极材料制备、涂布、辊压、分切',
+                                '电芯组装：卷绕/叠片、注液、封装、化成',
+                                '模组组装：电芯配对、汇流排焊接、BMS安装',
+                                '电池包总成：模组集成、热管理、结构防护',
+                                '测试验证：电性能、安全、循环寿命测试'
+                            ]
+                        },
+                        {
+                            title: '🔩 三电系统集成',
+                            processes: [
+                                '电机系统：定转子装配、磁钢粘贴、绕线浸漆',
+                                '电控系统：PCB板焊接、功率模块安装、软件刷写',
+                                '减速器：齿轮加工、热处理、总成装配',
+                                '三电合一：电机+电控+减速器集成化设计',
+                                '整车集成：底盘布置、高压线束、冷却系统'
+                            ]
+                        }
+                    ],
+                    market: [
+                        { value: '35%', label: '2025年渗透率' },
+                        { value: '800km+', label: '最高续航里程' },
+                        { value: '15min', label: '超充补能时间' },
+                        { value: '50%↓', label: '电池成本下降' },
+                        { value: '1000+', label: '充电桩/万辆' }
+                    ]
+                },
+                'hev': {
+                    title: '混合动力汽车 (HEV/PHEV) 技术详解',
+                    icon: '🔄',
+                    color: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
+                    architecture: [
+                        { icon: '⛽', title: '燃油系统', desc: '发动机+油箱' },
+                        { icon: '🔋', title: '电池系统', desc: '功率型电池' },
+                        { icon: '⚡', title: '能量管理', desc: '智能分配策略' },
+                        { icon: '🔄', title: '动力耦合', desc: '行星齿轮/离合器' },
+                        { icon: '🚗', title: '双模驱动', desc: '纯电/混动模式' }
+                    ],
+                    manufacturing: [
+                        {
+                            title: '🏭 混合动力系统',
+                            processes: [
+                                '动力耦合机构：行星齿轮加工、离合器制造',
+                                '电机集成：驱动电机、发电机制造',
+                                '功率电子：DC-DC转换器、逆变器制造',
+                                '能量管理：HCU控制器、软件标定',
+                                '系统集成：发动机+电机+变速箱总成'
+                            ]
+                        },
+                        {
+                            title: '🔩 PHEV专用工艺',
+                            processes: [
+                                '大容量电池：能量型电池包制造',
+                                '充电系统：车载充电机、充电接口',
+                                '热管理：双系统冷却、热泵技术',
+                                '电控系统：BMS、VCU、MCU集成',
+                                '测试验证：混动模式切换测试'
+                            ]
+                        }
+                    ],
+                    market: [
+                        { value: '25%', label: '混动市场占比' },
+                        { value: '50km', label: 'PHEV纯电续航' },
+                        { value: '4L/100km', label: '综合油耗' },
+                        { value: '政策+', label: '政策支持力度' },
+                        { value: '过渡期', label: '技术定位' }
+                    ]
+                },
+                'erev': {
+                    title: '增程式电动汽车 (EREV) 技术详解',
+                    icon: '⚡',
+                    color: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+                    architecture: [
+                        { icon: '⛽', title: '增程器', desc: '高效发动机发电' },
+                        { icon: '🔋', title: '动力电池', desc: '中等容量电池' },
+                        { icon: '⚡', title: '发电机', desc: '发电供电机驱动' },
+                        { icon: '🚗', title: '驱动电机', desc: '纯电驱动系统' },
+                        { icon: '🔄', title: '能量管理', desc: '智能发电策略' }
+                    ],
+                    manufacturing: [
+                        {
+                            title: '🏭 增程器制造',
+                            processes: [
+                                '高效发动机：阿特金森循环、专用设计',
+                                '发电机系统：永磁发电机、整流器制造',
+                                'NVH优化：隔振设计、声学包覆',
+                                '热管理：发动机冷却、废气利用',
+                                '系统集成：发动机+发电机一体化'
+                            ]
+                        },
+                        {
+                            title: '🔩 电动驱动系统',
+                            processes: [
+                                '驱动电机：高功率密度电机设计',
+                                '电控系统：大功率逆变器制造',
+                                '减速器：单级减速、高效率设计',
+                                '高压系统：DC-DC、充电机集成',
+                                '整车布置：前舱紧凑布局'
+                            ]
+                        }
+                    ],
+                    market: [
+                        { value: '5%', label: '细分市场占比' },
+                        { value: '200km+', label: '纯电续航里程' },
+                        { value: '无焦虑', label: '续航特性' },
+                        { value: '电动+', label: '驾驶体验' },
+                        { value: '技术派', label: '市场定位' }
+                    ]
+                },
+                'fcev': {
+                    title: '燃料电池汽车 (FCEV) 技术详解',
+                    icon: '💧',
+                    color: 'linear-gradient(135deg, #ec4899, #db2777)',
+                    architecture: [
+                        { icon: '⛽', title: '氢气加注', desc: '70MPa高压加氢' },
+                        { icon: '🔋', title: '储氢系统', desc: '碳纤维储氢瓶' },
+                        { icon: '⚡', title: '燃料电池', desc: '质子交换膜电堆' },
+                        { icon: '🔋', title: '缓冲电池', desc: '功率型电池' },
+                        { icon: '🚗', title: '驱动电机', desc: '电动驱动系统' }
+                    ],
+                    manufacturing: [
+                        {
+                            title: '🏭 燃料电池制造',
+                            processes: [
+                                '膜电极制备：催化剂涂布、质子交换膜',
+                                '双极板加工：石墨/金属板、流道设计',
+                                '电堆组装：密封技术、压装工艺',
+                                '系统集成：空压机、氢循环泵',
+                                '测试验证：性能测试、耐久性验证'
+                            ]
+                        },
+                        {
+                            title: '🔩 储氢系统制造',
+                            processes: [
+                                '储氢瓶制造：碳纤维缠绕、树脂固化',
+                                '阀门管路：高压阀门、安全装置',
+                                '热管理：燃料电池冷却系统',
+                                '安全系统：氢气泄漏检测、紧急切断',
+                                '整车集成：底盘布置、安全防护'
+                            ]
+                        }
+                    ],
+                    market: [
+                        { value: '<1%', label: '当前市场占比' },
+                        { value: '700km+', label: '续航里程' },
+                        { value: '3-5min', label: '加氢时间' },
+                        { value: '零排放', label: '环保特性' },
+                        { value: '未来+', label: '技术前景' }
+                    ]
+                }
+            };
+
+            const data = techData[techType];
+            if (!data) return;
+
+            // 更新标题
+            const detailTitle = document.querySelector('.detail-title');
+            if (detailTitle) {
+                detailTitle.innerHTML = `
+                    <div class="tech-icon-small" style="background: ${data.color};">${data.icon}</div>
+                    ${data.title}
+                `;
+            }
+
+            // 更新技术架构图
+            updateArchitecture(data.architecture);
+            
+            // 更新制造工艺
+            updateManufacturing(data.manufacturing);
+            
+            // 更新市场数据
+            updateMarketData(data.market);
+        }
+
+        // 更新技术架构图
+        function updateArchitecture(architecture) {
+            const flowContainer = document.querySelector('.architecture-flow');
+            if (!flowContainer) return;
+
+            let html = '';
+            architecture.forEach((step, index) => {
+                html += `
+                    <div class="flow-step">
+                        <span class="flow-step-icon">${step.icon}</span>
+                        <div class="flow-step-title">${step.title}</div>
+                        <div class="flow-step-desc">${step.desc}</div>
+                    </div>
+                `;
+                
+                if (index < architecture.length - 1) {
+                    html += '<div class="flow-arrow">→</div>';
+                }
+            });
+            
+            flowContainer.innerHTML = html;
+        }
+
+        // 更新制造工艺
+        function updateManufacturing(manufacturing) {
+            const container = document.querySelector('.manufacturing-details');
+            if (!container) return;
+
+            let html = '';
+            manufacturing.forEach(section => {
+                html += `
+                    <div class="manufacturing-section">
+                        <div class="section-title">${section.title}</div>
+                        <ul class="process-list">
+                `;
+                
+                section.processes.forEach(process => {
+                    html += `<li>${process}</li>`;
+                });
+                
+                html += `
+                        </ul>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // 更新市场数据
+        function updateMarketData(marketData) {
+            const container = document.querySelector('.data-grid');
+            if (!container) return;
+
+            let html = '';
+            marketData.forEach(item => {
+                html += `
+                    <div class="data-item">
+                        <div class="data-value">${item.value}</div>
+                        <div class="data-label">${item.label}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // 关闭详情面板
+        function closeDetail() {
+            const detailPanels = document.querySelectorAll('.detail-panel');
+            detailPanels.forEach(panel => panel.classList.remove('active'));
+        }
+
+        // 导出数据
+        function exportData() {
+            const activeCard = document.querySelector('.tech-card.active');
+            const techType = activeCard ? activeCard.getAttribute('data-type') : 'bev';
+            const techName = activeCard ? activeCard.querySelector('.tech-name').textContent : '纯电动汽车';
+            
+            const data = {
+                technology: techName,
+                type: techType,
+                timestamp: new Date().toISOString(),
+                content: document.querySelector('.detail-panel.active').innerText
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `vehicle-tech-${techType}-${new Date().getTime()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert(`已导出 ${techName} 的技术数据`);
+        }
+
+        // 打印页面
+        function printPage() {
+            window.print();
+        }
+
+        // 添加键盘快捷键
+        document.addEventListener('keydown', function(e) {
+            // 数字键1-5切换技术类型
+            if (e.key >= '1' && e.key <= '5') {
+                const techTypes = ['ice', 'bev', 'hev', 'erev', 'fcev'];
+                const index = parseInt(e.key) - 1;
+                if (index < techTypes.length) {
+                    const techType = techTypes[index];
+                    const card = document.querySelector(`.tech-card[data-type="${techType}"]`);
+                    if (card) {
+                        card.click();
+                    }
+                }
+            }
+            
+            // ESC键关闭详情
+            if (e.key === 'Escape') {
+                closeDetail();
+            }
+            
+            // P键打印
+            if (e.key === 'p' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                printPage();
+            }
+        });
+    </script>
+</body>
+</html>
