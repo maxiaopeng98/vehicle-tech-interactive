@@ -1,411 +1,1411 @@
-        </footer>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乘用车技术路线对比 - 制造工艺视角</title>
+    <style>
+        :root {
+            --ice-color: #dc2626;      /* 燃油车 - 红色 */
+            --bev-color: #2563eb;      /* 纯电动 - 蓝色 */
+            --hev-color: #16a34a;      /* 混动车 - 绿色 */
+            --erev-color: #9333ea;     /* 增程式 - 紫色 */
+            --fcev-color: #0891b2;     /* 燃料电池 - 青色 */
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            border: 2px solid #334155;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .header:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--ice-color) 20%, 
+                var(--bev-color) 20% 40%, 
+                var(--hev-color) 40% 60%, 
+                var(--erev-color) 60% 80%, 
+                var(--fcev-color) 80% 100%);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #f8fafc;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #f8fafc, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header-subtitle {
+            color: #94a3b8;
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            line-height: 1.5;
+        }
+        
+        .header-tagline {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            color: #cbd5e1;
+            border: 1px solid #475569;
+            margin-bottom: 30px;
+        }
+        
+        .tech-legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .legend-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .tech-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: currentColor;
+        }
+        
+        .tech-card.active {
+            border-color: currentColor;
+            box-shadow: 0 0 0 3px currentColor, 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .tech-card.ice { color: var(--ice-color); }
+        .tech-card.bev { color: var(--bev-color); }
+        .tech-card.hev { color: var(--hev-color); }
+        .tech-card.erev { color: var(--erev-color); }
+        .tech-card.fcev { color: var(--fcev-color); }
+        
+        .tech-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .tech-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .tech-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .tech-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid currentColor;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: currentColor;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-tag:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .tech-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 20px;
+        }
+        
+        .tech-card.active .tech-detail {
+            max-height: 2000px;
+        }
+        
+        .detail-section {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .detail-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .detail-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: currentColor;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-content {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .detail-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .detail-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        .detail-list li:before {
+            content: "•";
+            color: currentColor;
+            position: absolute;
+            left: -10px;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        
+        .manufacturing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .manufacturing-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .manufacturing-item:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .manufacturing-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: currentColor;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+        
+        .comparison-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .comparison-table th {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            color: #f8fafc;
+        }
+        
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .comparison-table tr:hover td {
+            background: rgba(255,255,255,0.05);
+            color: #f8fafc;
+        }
+        
+        .related-projects {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+        
+        .related-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        
+        .project-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+        
+        .project-card:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border-color: #60a5fa;
+        }
+        
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #60a5fa;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .project-link:hover {
+            gap: 12px;
+            color: #93c5fd;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+        
+        .interactive-hint {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            z-index: 1000;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            display: none;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .comparison-section,
+            .related-projects {
+                padding: 25px;
+            }
+            
+            .tech-legend {
+                gap: 10px;
+            }
+            
+            .legend-item {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tech-card {
+                padding: 20px;
+            }
+            
+            .tech-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2.2rem;
+            }
+            
+            .tech-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚗 乘用车技术路线对比</h1>
+        <div class="header-subtitle">基于供能形式的完整分类 | 制造工艺特点分析 | 交互式学习工具</div>
+        <div class="header-tagline">汽车制造视角的技术路线深度解析</div>
+        
+        <div class="tech-legend">
+            <div class="legend-item" style="background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.3);">
+                <div class="legend-dot" style="background: var(--ice-color);"></div>
+                <span>燃油车 (ICE)</span>
+            </div>
+            <div class="legend-item" style="background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3);">
+                <div class="legend-dot" style="background: var(--bev-color);"></div>
+                <span>纯电动 (BEV)</span>
+            </div>
+            <div class="legend-item" style="background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.3);">
+                <div class="legend-dot" style="background: var(--hev-color);"></div>
+                <span>混动车 (HEV)</span>
+            </div>
+            <div class="legend-item" style="background: rgba(147, 51, 234, 0.1); border: 1px solid rgba(147, 51, 234, 0.3);">
+                <div class="legend-dot" style="background: var(--erev-color);"></div>
+                <span>增程式 (EREV)</span>
+            </div>
+            <div class="legend-item" style="background: rgba(8, 145, 178, 0.1); border: 1px solid rgba(8, 145, 178, 0.3);">
+                <div class="legend-dot" style="background: var(--fcev-color);"></div>
+                <span>燃料电池 (FCEV)</span>
+            </div>
+        </div>
     </div>
-
+    
+    <div class="tech-grid">
+        <!-- 燃油车卡片 -->
+        <div class="tech-card ice" data-tech="ice">
+            <div class="tech-header">
+                <div class="tech-icon">⛽</div>
+                <div>
+                    <div class="tech-title">传统燃油车 (ICE)</div>
+                    <div class="tech-subtitle">Internal Combustion Engine Vehicle</div>
+                </div>
+            </div>
+            
+            <div class="tech-stats">
+                <div class="stat-item">
+                    <div class="stat-label">市场占比</div>
+                    <div class="stat-value">15-20%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">技术成熟度</div>
+                    <div class="stat-value">★★★★★</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">制造复杂度</div>
+                    <div class="stat-value">中等</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">政策趋势</div>
+                    <div class="stat-value">受限</div>
+                </div>
+            </div>
+            
+            <div class="tech-tags">
+                <span class="tech-tag">内燃机</span>
+                <span class="tech-tag">变速箱</span>
+                <span class="tech-tag">国六排放</span>
+                <span class="tech-tag">加油快速</span>
+            </div>
+            
+            <div class="tech-detail">
+                <!-- 详细信息将在JavaScript中动态加载 -->
+            </div>
+        </div>
+        
+        <!-- 纯电动车卡片 -->
+        <div class="tech-card bev" data-tech="bev">
+            <div class="tech-header">
+                <div class="tech-icon">🔋</div>
+                <div>
+                    <div class="tech-title">纯电动汽车 (BEV)</div>
+                    <div class="tech-subtitle">Battery Electric Vehicle</div>
+                </div>
+            </div>
+            
+            <div class="tech-stats">
+                <div class="stat-item">
+                    <div class="stat-label">市场占比</div>
+                    <div class="stat-value">45-50%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">技术成熟度</div>
+                    <div class="stat-value">★★★★☆</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">制造复杂度</div>
+                    <div class="stat-value">中等</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">政策趋势</div>
+                    <div class="stat-value">强力支持</div>
+                </div>
+            </div>
+            
+            <div class="tech-tags">
+                <span class="tech-tag">三电系统</span>
+                <span class="tech-tag">零排放</span>
+                <span class="tech-tag">充电网络</span>
+                <span class="tech-tag">智能化</span>
+            </div>
+            
+            <div class="tech-detail">
+                <!-- 详细信息将在JavaScript中动态加载 -->
+            </div>
+        </div>
+        
+        <!-- 混合动力车卡片 -->
+        <div class="tech-card hev" data-tech="hev">
+            <div class="tech-header">
+                <div class="tech-icon">🔄</div>
+                <div>
+                    <div class="tech-title">混合动力车 (HEV)</div>
+                    <div class="tech-subtitle">Hybrid Electric Vehicle</div>
+                </div>
+            </div>
+            
+            <div class="tech-stats">
+                <div class="stat-item">
+                    <div class="stat-label">市场占比</div>
+                    <div class="stat-value">25-30%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">技术成熟度</div>
+                    <div class="stat-value">★★★★☆</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">制造复杂度</div>
+                    <div class="stat-value">高</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">政策趋势</div>
+                    <div class="stat-value">支持</div>
+                </div>
+            </div>
+            
+            <div class="tech-tags">
+                <span class="tech-tag">双动力</span>
+                <span class="tech-tag">节油30-40%</span>
+                <span class="tech-tag">无续航焦虑</span>
+                <span class="tech-tag">能量回收</span>
+            </div>
+            
+            <div class="tech-detail">
+                <!-- 详细信息将在JavaScript中动态加载 -->
+            </div>
+        </div>
+        
+        <!-- 增程式电动车卡片 -->
+        <div class="tech-card erev" data-tech="erev">
+            <div class="tech-header">
+                <div class="tech-icon">⚡</div>
+                <div>
+                    <div class="tech-title">增程式电动车 (EREV)</div>
+                    <div class="tech-subtitle">Extended Range Electric Vehicle</div>
+                </div>
+            </div>
+            
+            <div class="tech-stats">
+                <div class="stat-item">
+                    <div class="stat-label">市场占比</div>
+                    <div class="stat-value">5-8%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">技术成熟度</div>
+                    <div class="stat-value">★★★☆☆</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">制造复杂度</div>
+                    <div class="stat-value">很高</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">政策趋势</div>
+                    <div class="stat-value">支持</div>
+                </div>
+            </div>
+            
+            <div class="tech-tags">
+                <span class="tech-tag">纯电驱动</span>
+                <span class="tech-tag">发动机发电</span>
+                <span class="tech-tag">无续航焦虑</span>
+                <span class="tech-tag">市区零油耗</span>
+            </div>
+            
+            <div class="tech-detail">
+                <!-- 详细信息将在JavaScript中动态加载 -->
+            </div>
+        </div>
+        
+        <!-- 燃料电池车卡片 -->
+        <div class="tech-card fcev" data-tech="fcev">
+            <div class="tech-header">
+                <div class="tech-icon">💧</div>
+                <div>
+                    <div class="tech-title">燃料电池车 (FCEV)</div>
+                    <div class="tech-subtitle">Fuel Cell Electric Vehicle</div>
+                </div>
+            </div>
+            
+            <div class="tech-stats">
+                <div class="stat-item">
+                    <div class="stat-label">市场占比</div>
+                    <div class="stat-value">＜2%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">技术成熟度</div>
+                    <div class="stat-value">★★☆☆☆</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">制造复杂度</div>
+                    <div class="stat-value">很高</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">政策趋势</div>
+                    <div class="stat-value">试点支持</div>
+                </div>
+            </div>
+            
+            <div class="tech-tags">
+                <span class="tech-tag">氢能源</span>
+                <span class="tech-tag">零排放</span>
+                <span class="tech-tag">加氢快速</span>
+                <span class="tech-tag">适合商用车</span>
+            </div>
+            
+            <div class="tech-detail">
+                <!-- 详细信息将在JavaScript中动态加载 -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="comparison-section">
+        <h2 class="comparison-title">📊 技术路线综合对比</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>对比维度</th>
+                    <th>燃油车 (ICE)</th>
+                    <th>纯电动 (BEV)</th>
+                    <th>混合动力 (HEV)</th>
+                    <th>增程式 (EREV)</th>
+                    <th>燃料电池 (FCEV)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>能源效率</td>
+                    <td>25-40%</td>
+                    <td>80-90%</td>
+                    <td>35-45%</td>
+                    <td>30-40%</td>
+                    <td>40-60%</td>
+                </tr>
+                <tr>
+                    <td>使用成本</td>
+                    <td>高</td>
+                    <td>低</td>
+                    <td>中</td>
+                    <td>中</td>
+                    <td>很高</td>
+                </tr>
+                <tr>
+                    <td>制造复杂度</td>
+                    <td>中等</td>
+                    <td>中等</td>
+                    <td>高</td>
+                    <td>很高</td>
+                    <td>很高</td>
+                </tr>
+                <tr>
+                    <td>供应链成熟度</td>
+                    <td>成熟</td>
+                    <td>发展中</td>
+                    <td>较成熟</td>
+                    <td>发展中</td>
+                    <td>初期</td>
+                </tr>
+                <tr>
+                    <td>政策趋势</td>
+                    <td>限制</td>
+                    <td>大力支持</td>
+                    <td>支持</td>
+                    <td>支持</td>
+                    <td>试点支持</td>
+                </tr>
+                <tr>
+                    <td>适合场景</td>
+                    <td>长途/全场景</td>
+                    <td>城市/短途</td>
+                    <td>城市/综合</td>
+                    <td>城市/长途</td>
+                    <td>商用车/特定区域</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="related-projects">
+        <h2 class="related-title">🔗 相关学习项目</h2>
+        <div class="project-card">
+            <div class="project-title">🚗 增程式电动汽车结构图</div>
+            <div class="project-description">
+                详细的增程式电动汽车（EREV）交互式结构图，包含7大系统模块和详细组件信息。
+                特别适合深入学习增程式技术路线，了解各系统协同工作原理。
+            </div>
+            <a href="https://maxiaopeng98.github.io/erev-structure/" class="project-link" target="_blank">
+                访问项目 →
+            </a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>📅 数据基于2025-2026年行业分析 | 🏭 制造工艺视角 | 🎯 汽车行业学习工具</p>
+        <div class="footer-links">
+            <a href="https://maxiaopeng98.github.io/erev-structure/" class="footer-link" target="_blank">EREV项目</a>
+            <a href="https://github.com/maxiaopeng98" class="footer-link" target="_blank">GitHub主页</a>
+        </div>
+        <p>👨‍🔧 作者：晓朋（汽车制造基地负责人） | 🤖 技术支持：小马的龙虾claw</p>
+        <p>© 2026 乘用车技术路线对比项目 | 最后更新：2026-03-25</p>
+        <p style="margin-top: 15px; font-size: 0.85rem; color: #64748b;">
+            备注：本工具为学习参考用途，数据会随技术发展持续更新。建议结合最新行业报告使用。
+        </p>
+    </div>
+    
+    <div class="interactive-hint"></div>
+    
     <script>
-        // 初始化
+        // 技术路线详细数据
+        const techData = {
+            ice: {
+                name: "传统燃油车 (ICE)",
+                icon: "⛽",
+                color: "#dc2626",
+                description: "以内燃机为核心的传统动力系统，技术成熟但面临转型压力。基于汽油或柴油燃烧产生动力，经过100多年发展，技术高度成熟但面临电动化转型挑战。",
+                
+                energyFlow: "汽油/柴油 → 内燃机燃烧 → 机械能 → 变速箱 → 车轮",
+                keyComponents: [
+                    "内燃机（汽油/柴油发动机）",
+                    "变速箱（AT自动/CVT无级/DCT双离合）",
+                    "燃油系统（油箱、油泵、喷油嘴、油轨）",
+                    "排气系统（三元催化器、GPF颗粒捕捉器）",
+                    "冷却系统（散热器、水泵、节温器）",
+                    "进气系统（空气滤清器、涡轮增压器）"
+                ],
+                
+                manufacturing: {
+                    complexity: "中等",
+                    processes: [
+                        "发动机缸体/缸盖铸造和精密加工",
+                        "曲轴/凸轮轴锻造和热处理",
+                        "变速箱齿轮精密加工和装配",
+                        "整车装配线（传统流水线布局）",
+                        "排放控制系统装配和测试",
+                        "动力总成台架测试和标定"
+                    ],
+                    supplyChain: "成熟完善，但面临电动化转型压力",
+                    qualityFocus: "发动机性能一致性、排放控制达标、NVH（噪声振动）控制、可靠性耐久性"
+                },
+                
+                advantages: [
+                    "技术极其成熟，维修网络遍布全国",
+                    "加油快速便捷（3-5分钟完成）",
+                    "长途续航无忧（综合续航500-1000km）",
+                    "二手车保值率相对稳定透明",
+                    "全气候适应性强，技术可靠性高"
+                ],
+                
+                disadvantages: [
+                    "油耗较高，使用成本随油价波动",
+                    "排放污染，受国六等严格排放标准限制",
+                    "城市拥堵时油耗更高，效率低下",
+                    "噪音和振动相对较大，舒适性一般",
+                    "政策限制增多，部分城市限行限购"
+                ],
+                
+                marketStatus: "市场占比15-20%，逐年下降但仍占重要地位",
+                typicalBrands: "大众、丰田、本田、日产、BBA（奔驰、宝马、奥迪）传统车型",
+                policyTrend: "排放标准趋严（国六b），部分城市限行，逐步退出市场"
+            },
+            
+            bev: {
+                name: "纯电动汽车 (BEV)",
+                icon: "🔋",
+                color: "#2563eb",
+                description: "以电池为唯一能源的电动化车辆，通过电机直接驱动，零尾气排放，智能化程度高。代表汽车电动化转型的主要方向。",
+                
+                energyFlow: "电网充电 → 电池储能 → 电机控制器 → 驱动电机 → 车轮",
+                keyComponents: [
+                    "动力电池包（三元锂/磷酸铁锂电芯）",
+                    "驱动电机（永磁同步/交流异步电机）",
+                    "电机控制器（IGBT/SiC功率模块）",
+                    "车载充电机（OBC，6.6-22kW）",
+                    "电池管理系统（BMS，三级架构）",
+                    "高压配电盒（PDU，含预充保护）"
+                ],
+                
+                manufacturing: {
+                    complexity: "中等",
+                    processes: [
+                        "电池模组/PACK自动化装配线",
+                        "电机定子绕线、浸漆、装配",
+                        "电控系统SMT贴片和组装",
+                        "高压线束定制化装配",
+                        "整车装配线（新布局，电池底盘一体化）",
+                        "电池包气密性、绝缘性测试"
+                    ],
+                    supplyChain: "快速发展，电池供应链成为关键环节",
+                    qualityFocus: "电池安全（热失控预防）、高压绝缘安全、续航里程一致性、充电兼容性、软件可靠性"
+                },
+                
+                advantages: [
+                    "零尾气排放，环保贡献显著",
+                    "使用成本低（电费仅为油费的1/5-1/10）",
+                    "加速性能好，动力响应迅速直接",
+                    "静谧性好，NVH表现优秀",
+                    "智能化程度高，OTA升级便捷"
+                ],
+                
+                disadvantages: [
+                    "续航焦虑（实际续航300-700km，受温度影响）",
+                    "充电时间长（快充30-60分钟，慢充6-10小时）",
+                    "电池衰减问题，影响二手车保值率",
+                    "冬季续航打折明显（北方地区）",
+                    "充电基础设施分布不均"
+                ],
+                
+                marketStatus: "市场占比45-50%，快速增长，成为主流选择",
+                typicalBrands: "特斯拉、比亚迪、蔚来、小鹏、理想（纯电车型）",
+                policyTrend: "强力支持，购置税减免，充电基建补贴，双积分政策推动"
+            },
+            
+            hev: {
+                name: "混合动力车 (HEV)",
+                icon: "🔄",
+                color: "#16a34a",
+                description: "燃油和电力双动力系统协同工作，通过智能能量管理实现高效节能。在电动化过渡期扮演重要角色。",
+                
+                subtypes: [
+                    "微混（MHEV）：48V轻混系统，节油5-10%，成本增加少",
+                    "强混（FHEV）：丰田THS、本田i-MMD系统，节油30-40%",
+                    "插电混动（PHEV）：可外接充电，纯电续航50-200km，享受新能源政策"
+                ],
+                
+                energyFlow: "燃油/电力 → 动力分配装置 → 双动力协同 → 机械能 → 车轮",
+                keyComponents: [
+                    "高效内燃机（阿特金森循环优化）",
+                    "驱动电机（集成或分离式布置）",
+                    "动力分配装置（行星齿轮组/多片离合器）",
+                    "动力电池（小容量，功率型）",
+                    "能量管理控制器（智能分配策略）",
+                    "电力电子箱（DC-DC转换器等）"
+                ],
+                
+                manufacturing: {
+                    complexity: "高",
+                    processes: [
+                        "双动力系统集成装配和调试",
+                        "动力分配机构精密装配和标定",
+                        "能量管理系统策略开发和验证",
+                        "高压/低压电气系统集成",
+                        "整车能量流标定和优化",
+                        "系统可靠性耐久性测试"
+                    ],
+                    supplyChain: "较成熟，但系统集成复杂度高",
+                    qualityFocus: "系统协调性、能量管理策略优化、模式切换平顺性、系统可靠性、成本控制"
+                },
+                
+                advantages: [
+                    "油耗显著降低（综合节油30-40%）",
+                    "无续航焦虑，加油即可长途行驶",
+                    "技术相对成熟，可靠性有保障",
+                    "政策支持（PHEV享受新能源政策）",
+                    "平顺性好，驾驶体验优化"
+                ],
+                
+                disadvantages: [
+                    "系统复杂，制造成本较高",
+                    "两套动力系统，维护相对复杂",
+                    "纯电续航有限（HEV仅1-2km）",
+                    "后备箱空间可能受电池影响",
+                    "技术路线多样，标准化程度低"
+                ],
+                
+                marketStatus: "市场占比25-30%，稳定增长，PHEV增长更快",
+                typicalBrands: "丰田双擎、本田锐·混动、比亚迪DM-i、长城柠檬DHT",
+                policyTrend: "PHEV享受新能源政策，HEV逐步获得市场认可，技术路线多样化"
+            },
+            
+            erev: {
+                name: "增程式电动车 (EREV)",
+                icon: "⚡",
+                color: "#9333ea",
+                description: "电机驱动车辆，发动机仅作为发电机为电池充电，提供纯电驾驶体验同时消除续航焦虑。适合中国市场需求特点。",
+                
+                energyFlow: "燃油发电 → 增程发电机 → 电池储能 → 驱动电机 → 车轮",
+                keyComponents: [
+                    "增程发动机（高效发电专用，1.2-1.5L）",
+                    "增程发电机（永磁同步，60-100kW）",
+                    "驱动电机（大功率，150-300kW）",
+                    "动力电池（中等容量，30-50kWh）",
+                    "整车控制器（智能发电策略）",
+                    "热管理集成系统（多热源协调）"
+                ],
+                
+                manufacturing: {
+                    complexity: "很高",
+                    processes: [
+                        "增程器总成装配（发动机+发电机一体化）",
+                        "双能源系统集成和协调控制",
+                        "智能能量管理策略开发和标定",
+                        "NVH特殊处理（发动机隔振、声学包）",
+                        "热管理系统集成和优化",
+                        "发电效率标定和优化"
+                    ],
+                    supplyChain: "发展中，增程器供应链是关键环节",
+                    qualityFocus: "发电效率优化、系统集成度、驾驶平顺性、NVH控制、成本竞争力"
+                },
+                
+                advantages: [
+                    "纯电驾驶体验，平顺安静",
+                    "无续航焦虑（综合续航1000km+）",
+                    "发动机始终高效区间运行",
+                    "市区通勤零油耗（纯电模式）",
+                    "技术路线适合中国使用场景"
+                ],
+                
+                disadvantages: [
+                    "高速能耗较高（能量转换损失）",
+                    "两套能源系统，成本相对较高",
+                    "技术路线存在争议和讨论",
+                    "重量较大，影响能效",
+                    "供应链相对不成熟"
+                ],
+                
+                marketStatus: "市场占比5-8%，快速增长，受到市场认可",
+                typicalBrands: "理想汽车、问界M系列、岚图FREE、哪吒S增程版",
+                policyTrend: "享受新能源政策，技术路线认可度提升，适合中国市场需求"
+            },
+            
+            fcev: {
+                name: "燃料电池车 (FCEV)",
+                icon: "💧",
+                color: "#0891b2",
+                description: "氢燃料电池发电驱动电机，零排放只产生水，加氢快速续航长，适合商用车和特定区域示范应用。",
+                
+                energyFlow: "氢气 + 氧气 → 燃料电池发电 → 电力电子 → 驱动电机 → 车轮",
+                keyComponents: [
+                    "燃料电池堆（质子交换膜，100-150kW）",
+                    "氢气储存系统（70MPa高压储氢罐）",
+                    "空气供应系统（空压机，高效供氧）",
+                    "热管理系统（燃料电池冷却和余热利用）",
+                    "电力电子系统（DC-DC，辅助电源）",
+                    "安全监控系统（氢气泄漏检测）"
+                ],
+                
+                manufacturing: {
+                    complexity: "很高",
+                    processes: [
+                        "燃料电池堆叠装配和密封",
+                        "高压储氢系统制造和测试",
+                        "氢气密封性安全测试",
+                        "系统集成与安全验证",
+                        "加氢接口标准化装配",
+                        "耐久性和可靠性验证"
+                    ],
+                    supplyChain: "初期阶段，氢能全产业链关键",
+                    qualityFocus: "氢气安全（防泄漏、防爆）、系统可靠性、耐久性验证、成本控制、基础设施配套"
+                },
+                
+                advantages: [
+                    "零排放（只产生水，无二氧化碳）",
+                    "加氢快速（3-5分钟，类似加油）",
+                    "续航里程长（600-800km）",
+                    "适合商用车和重载应用",
+                    "能量密度高，低温性能好"
+                ],
+                
+                disadvantages: [
+                    "加氢站基础设施严重不足",
+                    "氢气制取、储运成本高昂",
+                    "车辆成本高，商业化难度大",
+                    "安全性公众认知和接受度",
+                    "技术成熟度相对较低"
+                ],
+                
+                marketStatus: "市场占比＜2%，试点示范和商用车应用为主",
+                typicalBrands: "丰田Mirai、现代NEXO、上汽大通、宇通客车",
+                policyTrend: "试点城市政策支持，氢能产业中长期规划，商用车先行示范"
+            }
+        };
+        
+        // 交互功能
         document.addEventListener('DOMContentLoaded', function() {
-            // 设置默认激活BEV卡片
-            const bevCard = document.querySelector('.tech-card[data-type="bev"]');
-            if (bevCard) {
-                bevCard.classList.add('active');
-            }
+            const cards = document.querySelectorAll('.tech-card');
+            let activeCard = null;
+            const hint = document.querySelector('.interactive-hint');
             
-            // 为所有技术卡片添加点击事件
-            const techCards = document.querySelectorAll('.tech-card');
-            techCards.forEach(card => {
-                card.addEventListener('click', function() {
-                    // 移除所有卡片的active类
-                    techCards.forEach(c => c.classList.remove('active'));
-                    
-                    // 添加当前卡片的active类
-                    this.classList.add('active');
-                    
-                    // 显示对应的详细面板
-                    const techType = this.getAttribute('data-type');
-                    showTechDetail(techType);
-                });
-            });
-            
-            // 初始化显示BEV详情
-            showTechDetail('bev');
-        });
-
-        // 显示技术详情
-        function showTechDetail(techType) {
-            // 隐藏所有详情面板
-            const detailPanels = document.querySelectorAll('.detail-panel');
-            detailPanels.forEach(panel => panel.classList.remove('active'));
-            
-            // 显示对应的详情面板
-            const targetPanel = document.getElementById(`detail-${techType}`);
-            if (targetPanel) {
-                targetPanel.classList.add('active');
+            // 初始化所有卡片的详细信息
+            cards.forEach(card => {
+                const techType = card.dataset.tech;
+                const data = techData[techType];
+                const detailContainer = card.querySelector('.tech-detail');
                 
-                // 更新面板标题和内容
-                updateDetailContent(techType);
-            }
-        }
-
-        // 更新详情内容
-        function updateDetailContent(techType) {
-            const techData = {
-                'ice': {
-                    title: '传统燃油车 (ICE) 技术详解',
-                    icon: '⛽',
-                    color: 'linear-gradient(135deg, #f97316, #ea580c)',
-                    architecture: [
-                        { icon: '⛽', title: '燃油加注', desc: '汽油/柴油燃料' },
-                        { icon: '🔥', title: '燃油喷射', desc: '高压直喷系统' },
-                        { icon: '⚙️', title: '内燃机', desc: '活塞/涡轮增压' },
-                        { icon: '🔄', title: '变速箱', desc: 'AT/DCT/CVT/MT' },
-                        { icon: '🚗', title: '驱动轮', desc: '机械传动系统' }
-                    ],
-                    manufacturing: [
-                        {
-                            title: '🏭 发动机制造工艺',
-                            processes: [
-                                '缸体缸盖铸造：高压铸造、精密加工',
-                                '曲轴连杆制造：锻造、热处理、动平衡',
-                                '配气机构：凸轮轴加工、气门组件',
-                                '燃油系统：高压油泵、喷油器制造',
-                                '总成装配：自动化装配线、冷试热试'
-                            ]
-                        },
-                        {
-                            title: '🔩 变速箱制造',
-                            processes: [
-                                '齿轮加工：滚齿、剃齿、热处理',
-                                '壳体制造：压铸、机加工、清洗',
-                                '阀体总成：精密阀体、电磁阀装配',
-                                '离合器模块：摩擦片、钢片制造',
-                                '总成测试：台架测试、NVH优化'
-                            ]
-                        }
-                    ],
-                    market: [
-                        { value: '60%', label: '全球市场占比' },
-                        { value: '100+', label: '年技术发展' },
-                        { value: '95%', label: '维修网络覆盖' },
-                        { value: '国六', label: '排放标准' },
-                        { value: '30%↓', label: '油耗降低' }
-                    ]
-                },
-                'bev': {
-                    title: '纯电动汽车 (BEV) 技术详解',
-                    icon: '🔋',
-                    color: 'linear-gradient(135deg, #10b981, #059669)',
-                    architecture: [
-                        { icon: '🔌', title: '电网充电', desc: '交流/直流充电桩' },
-                        { icon: '⚡', title: '车载充电机', desc: 'OBC 交流转直流' },
-                        { icon: '🔋', title: '动力电池包', desc: '400V/800V 高压平台' },
-                        { icon: '⚙️', title: '电机控制器', desc: '逆变器 DC→AC' },
-                        { icon: '🚗', title: '驱动电机', desc: '永磁同步/异步电机' }
-                    ],
-                    manufacturing: [
-                        {
-                            title: '🏭 电池制造工艺',
-                            processes: [
-                                '电芯制造：正负极材料制备、涂布、辊压、分切',
-                                '电芯组装：卷绕/叠片、注液、封装、化成',
-                                '模组组装：电芯配对、汇流排焊接、BMS安装',
-                                '电池包总成：模组集成、热管理、结构防护',
-                                '测试验证：电性能、安全、循环寿命测试'
-                            ]
-                        },
-                        {
-                            title: '🔩 三电系统集成',
-                            processes: [
-                                '电机系统：定转子装配、磁钢粘贴、绕线浸漆',
-                                '电控系统：PCB板焊接、功率模块安装、软件刷写',
-                                '减速器：齿轮加工、热处理、总成装配',
-                                '三电合一：电机+电控+减速器集成化设计',
-                                '整车集成：底盘布置、高压线束、冷却系统'
-                            ]
-                        }
-                    ],
-                    market: [
-                        { value: '35%', label: '2025年渗透率' },
-                        { value: '800km+', label: '最高续航里程' },
-                        { value: '15min', label: '超充补能时间' },
-                        { value: '50%↓', label: '电池成本下降' },
-                        { value: '1000+', label: '充电桩/万辆' }
-                    ]
-                },
-                'hev': {
-                    title: '混合动力汽车 (HEV/PHEV) 技术详解',
-                    icon: '🔄',
-                    color: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
-                    architecture: [
-                        { icon: '⛽', title: '燃油系统', desc: '发动机+油箱' },
-                        { icon: '🔋', title: '电池系统', desc: '功率型电池' },
-                        { icon: '⚡', title: '能量管理', desc: '智能分配策略' },
-                        { icon: '🔄', title: '动力耦合', desc: '行星齿轮/离合器' },
-                        { icon: '🚗', title: '双模驱动', desc: '纯电/混动模式' }
-                    ],
-                    manufacturing: [
-                        {
-                            title: '🏭 混合动力系统',
-                            processes: [
-                                '动力耦合机构：行星齿轮加工、离合器制造',
-                                '电机集成：驱动电机、发电机制造',
-                                '功率电子：DC-DC转换器、逆变器制造',
-                                '能量管理：HCU控制器、软件标定',
-                                '系统集成：发动机+电机+变速箱总成'
-                            ]
-                        },
-                        {
-                            title: '🔩 PHEV专用工艺',
-                            processes: [
-                                '大容量电池：能量型电池包制造',
-                                '充电系统：车载充电机、充电接口',
-                                '热管理：双系统冷却、热泵技术',
-                                '电控系统：BMS、VCU、MCU集成',
-                                '测试验证：混动模式切换测试'
-                            ]
-                        }
-                    ],
-                    market: [
-                        { value: '25%', label: '混动市场占比' },
-                        { value: '50km', label: 'PHEV纯电续航' },
-                        { value: '4L/100km', label: '综合油耗' },
-                        { value: '政策+', label: '政策支持力度' },
-                        { value: '过渡期', label: '技术定位' }
-                    ]
-                },
-                'erev': {
-                    title: '增程式电动汽车 (EREV) 技术详解',
-                    icon: '⚡',
-                    color: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
-                    architecture: [
-                        { icon: '⛽', title: '增程器', desc: '高效发动机发电' },
-                        { icon: '🔋', title: '动力电池', desc: '中等容量电池' },
-                        { icon: '⚡', title: '发电机', desc: '发电供电机驱动' },
-                        { icon: '🚗', title: '驱动电机', desc: '纯电驱动系统' },
-                        { icon: '🔄', title: '能量管理', desc: '智能发电策略' }
-                    ],
-                    manufacturing: [
-                        {
-                            title: '🏭 增程器制造',
-                            processes: [
-                                '高效发动机：阿特金森循环、专用设计',
-                                '发电机系统：永磁发电机、整流器制造',
-                                'NVH优化：隔振设计、声学包覆',
-                                '热管理：发动机冷却、废气利用',
-                                '系统集成：发动机+发电机一体化'
-                            ]
-                        },
-                        {
-                            title: '🔩 电动驱动系统',
-                            processes: [
-                                '驱动电机：高功率密度电机设计',
-                                '电控系统：大功率逆变器制造',
-                                '减速器：单级减速、高效率设计',
-                                '高压系统：DC-DC、充电机集成',
-                                '整车布置：前舱紧凑布局'
-                            ]
-                        }
-                    ],
-                    market: [
-                        { value: '5%', label: '细分市场占比' },
-                        { value: '200km+', label: '纯电续航里程' },
-                        { value: '无焦虑', label: '续航特性' },
-                        { value: '电动+', label: '驾驶体验' },
-                        { value: '技术派', label: '市场定位' }
-                    ]
-                },
-                'fcev': {
-                    title: '燃料电池汽车 (FCEV) 技术详解',
-                    icon: '💧',
-                    color: 'linear-gradient(135deg, #ec4899, #db2777)',
-                    architecture: [
-                        { icon: '⛽', title: '氢气加注', desc: '70MPa高压加氢' },
-                        { icon: '🔋', title: '储氢系统', desc: '碳纤维储氢瓶' },
-                        { icon: '⚡', title: '燃料电池', desc: '质子交换膜电堆' },
-                        { icon: '🔋', title: '缓冲电池', desc: '功率型电池' },
-                        { icon: '🚗', title: '驱动电机', desc: '电动驱动系统' }
-                    ],
-                    manufacturing: [
-                        {
-                            title: '🏭 燃料电池制造',
-                            processes: [
-                                '膜电极制备：催化剂涂布、质子交换膜',
-                                '双极板加工：石墨/金属板、流道设计',
-                                '电堆组装：密封技术、压装工艺',
-                                '系统集成：空压机、氢循环泵',
-                                '测试验证：性能测试、耐久性验证'
-                            ]
-                        },
-                        {
-                            title: '🔩 储氢系统制造',
-                            processes: [
-                                '储氢瓶制造：碳纤维缠绕、树脂固化',
-                                '阀门管路：高压阀门、安全装置',
-                                '热管理：燃料电池冷却系统',
-                                '安全系统：氢气泄漏检测、紧急切断',
-                                '整车集成：底盘布置、安全防护'
-                            ]
-                        }
-                    ],
-                    market: [
-                        { value: '<1%', label: '当前市场占比' },
-                        { value: '700km+', label: '续航里程' },
-                        { value: '3-5min', label: '加氢时间' },
-                        { value: '零排放', label: '环保特性' },
-                        { value: '未来+', label: '技术前景' }
-                    ]
-                }
-            };
-
-            const data = techData[techType];
-            if (!data) return;
-
-            // 更新标题
-            const detailTitle = document.querySelector('.detail-title');
-            if (detailTitle) {
-                detailTitle.innerHTML = `
-                    <div class="tech-icon-small" style="background: ${data.color};">${data.icon}</div>
-                    ${data.title}
-                `;
-            }
-
-            // 更新技术架构图
-            updateArchitecture(data.architecture);
-            
-            // 更新制造工艺
-            updateManufacturing(data.manufacturing);
-            
-            // 更新市场数据
-            updateMarketData(data.market);
-        }
-
-        // 更新技术架构图
-        function updateArchitecture(architecture) {
-            const flowContainer = document.querySelector('.architecture-flow');
-            if (!flowContainer) return;
-
-            let html = '';
-            architecture.forEach((step, index) => {
-                html += `
-                    <div class="flow-step">
-                        <span class="flow-step-icon">${step.icon}</span>
-                        <div class="flow-step-title">${step.title}</div>
-                        <div class="flow-step-desc">${step.desc}</div>
-                    </div>
-                `;
-                
-                if (index < architecture.length - 1) {
-                    html += '<div class="flow-arrow">→</div>';
+                if (data && detailContainer) {
+                    detailContainer.innerHTML = generateDetailHTML(data);
                 }
             });
             
-            flowContainer.innerHTML = html;
-        }
-
-        // 更新制造工艺
-        function updateManufacturing(manufacturing) {
-            const container = document.querySelector('.manufacturing-details');
-            if (!container) return;
-
-            let html = '';
-            manufacturing.forEach(section => {
-                html += `
-                    <div class="manufacturing-section">
-                        <div class="section-title">${section.title}</div>
-                        <ul class="process-list">
-                `;
-                
-                section.processes.forEach(process => {
-                    html += `<li>${process}</li>`;
+            // 卡片点击交互
+            cards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    // 移除其他卡片的active状态
+                    if (activeCard && activeCard !== this) {
+                        activeCard.classList.remove('active');
+                    }
+                    
+                    // 切换当前卡片的active状态
+                    this.classList.toggle('active');
+                    activeCard = this.classList.contains('active') ? this : null;
+                    
+                    // 显示交互提示
+                    if (activeCard) {
+                        const techName = this.querySelector('.tech-title').textContent;
+                        showHint(`查看${techName}的详细信息，点击空白处关闭`);
+                    } else {
+                        showHint('点击任意卡片查看详细技术信息和制造工艺特点');
+                    }
                 });
+            });
+            
+            // 点击空白处关闭所有卡片
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.tech-card')) {
+                    cards.forEach(card => card.classList.remove('active'));
+                    activeCard = null;
+                    hideHint();
+                }
+            });
+            
+            // 图例点击跳转到对应卡片
+            document.querySelectorAll('.legend-item').forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    const techTypes = ['ice', 'bev', 'hev', 'erev', 'fcev'];
+                    if (index < techTypes.length) {
+                        const targetCard = document.querySelector(`.tech-card[data-tech="${techTypes[index]}"]`);
+                        if (targetCard) {
+                            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            
+                            // 高亮目标卡片
+                            cards.forEach(card => card.classList.remove('active'));
+                            targetCard.classList.add('active');
+                            activeCard = targetCard;
+                            
+                            const techName = targetCard.querySelector('.tech-title').textContent;
+                            showHint(`已跳转到${techName}，点击空白处关闭详情`);
+                        }
+                    }
+                });
+            });
+            
+            // 显示提示
+            function showHint(text) {
+                if (!hint) return;
+                hint.textContent = text;
+                hint.style.display = 'block';
                 
-                html += `
-                        </ul>
-                    </div>
-                `;
-            });
+                // 清除之前的定时器
+                if (hint.timeoutId) {
+                    clearTimeout(hint.timeoutId);
+                }
+                
+                // 设置新的定时器
+                hint.timeoutId = setTimeout(() => {
+                    hint.style.display = 'none';
+                }, 4000);
+            }
             
-            container.innerHTML = html;
-        }
-
-        // 更新市场数据
-        function updateMarketData(marketData) {
-            const container = document.querySelector('.data-grid');
-            if (!container) return;
-
-            let html = '';
-            marketData.forEach(item => {
-                html += `
-                    <div class="data-item">
-                        <div class="data-value">${item.value}</div>
-                        <div class="data-label">${item.label}</div>
-                    </div>
-                `;
-            });
-            
-            container.innerHTML = html;
-        }
-
-        // 关闭详情面板
-        function closeDetail() {
-            const detailPanels = document.querySelectorAll('.detail-panel');
-            detailPanels.forEach(panel => panel.classList.remove('active'));
-        }
-
-        // 导出数据
-        function exportData() {
-            const activeCard = document.querySelector('.tech-card.active');
-            const techType = activeCard ? activeCard.getAttribute('data-type') : 'bev';
-            const techName = activeCard ? activeCard.querySelector('.tech-name').textContent : '纯电动汽车';
-            
-            const data = {
-                technology: techName,
-                type: techType,
-                timestamp: new Date().toISOString(),
-                content: document.querySelector('.detail-panel.active').innerText
-            };
-            
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `vehicle-tech-${techType}-${new Date().getTime()}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            
-            alert(`已导出 ${techName} 的技术数据`);
-        }
-
-        // 打印页面
-        function printPage() {
-            window.print();
-        }
-
-        // 添加键盘快捷键
-        document.addEventListener('keydown', function(e) {
-            // 数字键1-5切换技术类型
-            if (e.key >= '1' && e.key <= '5') {
-                const techTypes = ['ice', 'bev', 'hev', 'erev', 'fcev'];
-                const index = parseInt(e.key) - 1;
-                if (index < techTypes.length) {
-                    const techType = techTypes[index];
-                    const card = document.querySelector(`.tech-card[data-type="${techType}"]`);
-                    if (card) {
-                        card.click();
+            function hideHint() {
+                if (hint) {
+                    hint.style.display = 'none';
+                    if (hint.timeoutId) {
+                        clearTimeout(hint.timeoutId);
                     }
                 }
             }
             
-            // ESC键关闭详情
-            if (e.key === 'Escape') {
-                closeDetail();
-            }
+            // 初始提示
+            setTimeout(() => {
+                showHint('💡 点击任意卡片或图例查看详细技术信息和制造工艺特点');
+            }, 1500);
             
-            // P键打印
-            if (e.key === 'p' && (e.ctrlKey || e.metaKey)) {
-                e.preventDefault();
-                printPage();
+            // 添加键盘快捷键支持
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && activeCard) {
+                    activeCard.classList.remove('active');
+                    activeCard = null;
+                    hideHint();
+                }
+            });
+        });
+        
+        // 生成详细信息HTML
+        function generateDetailHTML(data) {
+            return `
+                <div class="detail-section">
+                    <div class="detail-title">📝 技术描述</div>
+                    <div class="detail-content">${data.description}</div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">🔋 能量流向</div>
+                    <div class="detail-content">
+                        <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin: 10px 0; font-family: monospace; color: currentColor;">
+                            ${data.energyFlow}
+                        </div>
+                    </div>
+                </div>
+                
+                ${data.subtypes ? `
+                <div class="detail-section">
+                    <div class="detail-title">📋 子类型分类</div>
+                    <div class="detail-content">
+                        <ul class="detail-list">
+                            ${data.subtypes.map(type => `<li>${type}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                ` : ''}
+                
+                <div class="detail-section">
+                    <div class="detail-title">⚙️ 关键组件</div>
+                    <div class="detail-content">
+                        <ul class="detail-list">
+                            ${data.keyComponents.map(comp => `<li>${comp}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">🏭 制造工艺特点</div>
+                    <div class="manufacturing-grid">
+                        <div class="manufacturing-item">
+                            <div class="manufacturing-title">制造复杂度</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: currentColor;">${data.manufacturing.complexity}</div>
+                        </div>
+                        <div class="manufacturing-item">
+                            <div class="manufacturing-title">供应链状态</div>
+                            <div>${data.manufacturing.supplyChain}</div>
+                        </div>
+                        <div class="manufacturing-item">
+                            <div class="manufacturing-title">质量管控重点</div>
+                            <div>${data.manufacturing.qualityFocus}</div>
+                        </div>
+                    </div>
+                    <div class="detail-content" style="margin-top: 20px;">
+                        <strong>主要制造工艺流程：</strong>
+                        <ul class="detail-list">
+                            ${data.manufacturing.processes.map(process => `<li>${process}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">✅ 优势特点</div>
+                    <div class="detail-content">
+                        <ul class="detail-list">
+                            ${data.advantages.map(adv => `<li>${adv}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">⚠️ 局限与挑战</div>
+                    <div class="detail-content">
+                        <ul class="detail-list">
+                            ${data.disadvantages.map(dis => `<li>${dis}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title">📈 市场与政策</div>
+                    <div class="detail-content">
+                        <p><strong>市场状态：</strong> ${data.marketStatus}</p>
+                        <p><strong>典型品牌代表：</strong> ${data.typicalBrands}</p>
+                        <p><strong>政策趋势：</strong> ${data.policyTrend}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // 学习进度记录
+        let learningProgress = {
+            viewedCards: [],
+            lastViewed: null,
+            totalViews: 0
+        };
+        
+        // 尝试从localStorage恢复学习进度
+        try {
+            const savedProgress = localStorage.getItem('vehicleTechLearningProgress');
+            if (savedProgress) {
+                learningProgress = JSON.parse(savedProgress);
+            }
+        } catch (e) {
+            console.log('无法读取学习进度:', e);
+        }
+        
+        // 保存学习进度
+        function saveLearningProgress(techType) {
+            if (!learningProgress.viewedCards.includes(techType)) {
+                learningProgress.viewedCards.push(techType);
+            }
+            learningProgress.lastViewed = techType;
+            learningProgress.totalViews++;
+            
+            try {
+                localStorage.setItem('vehicleTechLearningProgress', JSON.stringify(learningProgress));
+            } catch (e) {
+                console.log('无法保存学习进度:', e);
+            }
+        }
+        
+        // 页面加载完成后显示学习进度提示
+        window.addEventListener('load', function() {
+            if (learningProgress.totalViews > 0) {
+                setTimeout(() => {
+                    const progressHint = document.querySelector('.interactive-hint');
+                    if (progressHint && learningProgress.viewedCards.length > 0) {
+                        const progressPercent = Math.round((learningProgress.viewedCards.length / 5) * 100);
+                        progressHint.textContent = `📚 学习进度：已学习 ${learningProgress.viewedCards.length}/5 种技术路线 (${progressPercent}%)`;
+                        progressHint.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            progressHint.style.display = 'none';
+                        }, 5000);
+                    }
+                }, 2000);
             }
         });
     </script>
